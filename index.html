@@ -3,21 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>転職王子 | 現役会社員によるキャリア相談サービス</title>
+    <title>転職王子 | キャリアを自分で選ぶための相談サービス</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
             --navy: #1B2E5A;
             --navy-dark: #111E3C;
-            --navy-light: #2D4273;
             --gold: #C4A24A;
             --gold-light: #E6D5A0;
             --gold-pale: #F7F0E0;
@@ -25,75 +20,55 @@
             --off-white: #F9F8F5;
             --text: #2A2A2A;
             --text-mid: #4A4A4A;
-            --text-light: #777777;
+            --text-light: #888888;
+            --border: #E8E8E8;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Noto Sans JP', sans-serif;
             color: var(--text);
             background: var(--white);
-            line-height: 1.8;
+            line-height: 1.85;
             font-size: 16px;
         }
 
         /* ===== UTILITY ===== */
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 0 32px;
-        }
+        .container { max-width: 680px; margin: 0 auto; padding: 0 32px; }
+        .section { padding: 80px 0; }
+        .section--alt { background: var(--off-white); }
 
-        .section {
-            padding: 96px 0;
-        }
-
-        .section--navy {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .section--off-white {
-            background: var(--off-white);
-        }
-
-        .section-label {
+        .label {
             font-family: 'Noto Serif JP', serif;
             font-size: 11px;
-            letter-spacing: 0.25em;
+            letter-spacing: 0.22em;
             color: var(--gold);
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             display: block;
         }
 
-        .section-title {
+        .heading {
             font-family: 'Noto Serif JP', serif;
-            font-size: clamp(22px, 4vw, 30px);
+            font-size: clamp(21px, 3.5vw, 28px);
             font-weight: 500;
             line-height: 1.65;
-            margin-bottom: 48px;
+            margin-bottom: 40px;
             color: var(--navy);
-        }
-
-        .section-title--white {
-            color: var(--white);
         }
 
         /* ===== HEADER ===== */
         header {
             background: var(--navy-dark);
-            padding: 18px 32px;
+            padding: 16px 32px;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(196, 162, 74, 0.2);
+            border-bottom: 1px solid rgba(196,162,74,0.25);
         }
 
         .header-inner {
-            max-width: 720px;
+            max-width: 680px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -103,148 +78,115 @@
         .logo {
             font-family: 'Noto Serif JP', serif;
             color: var(--white);
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 500;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-decoration: none;
         }
 
-        .logo span {
-            color: var(--gold);
-        }
+        .logo span { color: var(--gold); }
 
         .header-cta {
-            background: var(--gold);
-            color: var(--navy-dark);
-            padding: 10px 22px;
+            color: rgba(255,255,255,0.82);
+            border: 1px solid rgba(196,162,74,0.45);
+            padding: 8px 18px;
             font-size: 13px;
-            font-weight: 500;
             text-decoration: none;
-            letter-spacing: 0.05em;
-            transition: opacity 0.2s;
+            letter-spacing: 0.04em;
+            transition: border-color 0.2s, color 0.2s;
         }
 
-        .header-cta:hover {
-            opacity: 0.85;
-        }
+        .header-cta:hover { border-color: var(--gold); color: var(--white); }
 
         /* ===== HERO ===== */
         .hero {
             background: var(--navy);
-            padding: 88px 32px 88px;
+            padding: 80px 32px 80px;
             position: relative;
-            overflow: hidden;
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
         }
 
-        .hero-inner {
-            max-width: 720px;
-            margin: 0 auto;
-        }
+        .hero-inner { max-width: 680px; margin: 0 auto; }
 
         .hero-eyebrow {
-            font-family: 'Noto Serif JP', serif;
-            font-size: 12px;
-            letter-spacing: 0.22em;
+            font-size: 11px;
+            letter-spacing: 0.2em;
             color: var(--gold);
-            margin-bottom: 36px;
+            margin-bottom: 28px;
             display: block;
         }
 
         .hero-title {
             font-family: 'Noto Serif JP', serif;
-            font-size: clamp(28px, 6vw, 46px);
+            font-size: clamp(26px, 6vw, 44px);
             font-weight: 500;
             color: var(--white);
             line-height: 1.55;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
         }
 
-        .hero-title em {
-            font-style: normal;
-            color: var(--gold-light);
-        }
+        .hero-title em { font-style: normal; color: var(--gold-light); }
 
         .hero-sub {
-            font-size: clamp(14px, 2.5vw, 16px);
-            color: rgba(255, 255, 255, 0.78);
+            font-size: 15px;
+            color: rgba(255,255,255,0.72);
             line-height: 2.1;
-            margin-bottom: 56px;
-            max-width: 520px;
+            margin-bottom: 48px;
+            max-width: 480px;
         }
 
-        .hero-sub strong {
-            color: var(--white);
-            font-weight: 500;
-        }
+        .hero-sub strong { color: var(--white); font-weight: 500; }
 
-        .cta-group {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            max-width: 340px;
-        }
+        .cta-group { display: flex; flex-direction: column; gap: 12px; max-width: 300px; }
 
-        .btn-primary {
+        .btn-main {
             display: block;
             background: var(--gold);
             color: var(--navy-dark);
             text-align: center;
-            padding: 18px 32px;
-            font-size: 15px;
+            padding: 16px 28px;
+            font-size: 14px;
             font-weight: 500;
             text-decoration: none;
             letter-spacing: 0.06em;
             transition: opacity 0.2s;
         }
 
-        .btn-primary:hover {
-            opacity: 0.88;
-        }
+        .btn-main:hover { opacity: 0.88; }
 
-        .btn-secondary {
+        .btn-sub {
             display: block;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(255,255,255,0.6);
             text-align: center;
-            padding: 16px 32px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            font-size: 14px;
+            padding: 14px 28px;
+            border: 1px solid rgba(255,255,255,0.18);
+            font-size: 13px;
             text-decoration: none;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             transition: border-color 0.2s, color 0.2s;
         }
 
-        .btn-secondary:hover {
-            border-color: rgba(255, 255, 255, 0.5);
-            color: var(--white);
-        }
+        .btn-sub:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
 
         .cta-note {
-            margin-top: 20px;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.4);
-            letter-spacing: 0.04em;
+            margin-top: 16px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.32);
         }
 
         /* ===== EMPATHY ===== */
-        .empathy-list {
-            list-style: none;
-            margin-bottom: 48px;
-        }
+        .empathy-list { list-style: none; margin-bottom: 40px; }
 
         .empathy-list li {
-            padding: 22px 0 22px 20px;
-            border-bottom: 1px solid #ebebeb;
+            padding: 20px 0 20px 18px;
+            border-bottom: 1px solid var(--border);
             font-size: 15px;
             line-height: 1.8;
             color: var(--text-mid);
@@ -254,25 +196,21 @@
         .empathy-list li::before {
             content: '';
             position: absolute;
-            left: 0;
-            top: 32px;
-            width: 5px;
-            height: 5px;
+            left: 0; top: 30px;
+            width: 5px; height: 5px;
             border-radius: 50%;
             background: var(--gold);
         }
 
-        .empathy-list li:first-child {
-            border-top: 1px solid #ebebeb;
-        }
+        .empathy-list li:first-child { border-top: 1px solid var(--border); }
 
-        .empathy-connector {
+        .empathy-box {
             font-family: 'Noto Serif JP', serif;
-            font-size: 16px;
+            font-size: 15px;
             color: var(--navy);
             font-weight: 500;
-            margin: 40px 0;
-            padding: 24px 28px;
+            margin: 36px 0;
+            padding: 22px 24px;
             border-left: 3px solid var(--gold);
             background: var(--gold-pale);
             line-height: 1.8;
@@ -284,66 +222,56 @@
             line-height: 2.1;
         }
 
-        .empathy-close strong {
-            color: var(--navy);
-            font-weight: 500;
-        }
+        .empathy-close strong { color: var(--navy); font-weight: 500; }
 
         /* ===== STORY ===== */
-        .story-body {
+        .story-text {
             font-size: 15px;
             line-height: 2.2;
             color: var(--text-mid);
         }
 
-        .story-body p {
-            margin-bottom: 28px;
-        }
+        .story-text p { margin-bottom: 24px; }
+        .story-text .hl { color: var(--navy); font-weight: 500; }
 
-        .story-body .highlight {
-            color: var(--navy);
-            font-weight: 500;
-        }
-
-        .story-divider {
+        .story-hr {
             text-align: center;
             color: var(--gold);
-            font-size: 18px;
-            margin: 48px 0;
-            letter-spacing: 0.6em;
+            font-size: 16px;
+            margin: 40px 0;
+            letter-spacing: 0.5em;
         }
 
-        .story-quote {
+        .story-box {
             font-family: 'Noto Serif JP', serif;
-            font-size: 16px;
+            font-size: 15px;
             color: var(--navy);
             border-left: 3px solid var(--gold);
-            padding: 20px 28px;
-            margin: 40px 0;
+            padding: 18px 24px;
+            margin: 36px 0;
             line-height: 2;
             background: var(--gold-pale);
         }
 
-        .story-close {
+        .story-end {
             text-align: center;
             font-family: 'Noto Serif JP', serif;
-            font-size: 15px;
+            font-size: 14px;
             color: var(--navy);
-            margin-top: 8px;
         }
 
         .story-profile {
-            margin-top: 56px;
-            padding: 28px 32px;
-            border: 1px solid var(--gold-light);
+            margin-top: 48px;
+            padding: 24px 28px;
+            border: 1px solid var(--border);
             background: var(--white);
         }
 
         .story-profile-label {
-            font-size: 11px;
+            font-size: 10px;
             letter-spacing: 0.22em;
             color: var(--gold);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             display: block;
         }
 
@@ -354,143 +282,182 @@
         }
 
         /* ===== REASONS ===== */
-        .reasons-intro {
+        .reasons-lead {
             font-size: 14px;
             color: var(--text-light);
-            margin-bottom: 48px;
+            margin-bottom: 40px;
             line-height: 2;
         }
 
-        .reason-item {
-            padding: 40px 0;
-            border-bottom: 1px solid #e8e8e8;
+        .reason-row {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
             display: grid;
-            grid-template-columns: 56px 1fr;
-            gap: 28px;
+            grid-template-columns: 48px 1fr;
+            gap: 24px;
             align-items: start;
         }
 
-        .reason-item:first-child {
-            border-top: 1px solid #e8e8e8;
-        }
+        .reason-row:first-child { border-top: 1px solid var(--border); }
 
-        .reason-number {
+        .reason-num {
             font-family: 'Noto Serif JP', serif;
-            font-size: 30px;
+            font-size: 28px;
             color: var(--gold);
             font-weight: 300;
             line-height: 1;
-            padding-top: 4px;
+            padding-top: 3px;
         }
 
-        .reason-content h3 {
+        .reason-row h3 {
             font-family: 'Noto Serif JP', serif;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 500;
             color: var(--navy);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             line-height: 1.55;
         }
 
-        .reason-content p {
+        .reason-row p {
             font-size: 14px;
             color: var(--text-mid);
             line-height: 2;
         }
 
-        .reasons-close {
+        .reasons-foot {
+            margin-top: 40px;
+            padding: 24px 28px;
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-mid);
+            line-height: 2;
+        }
+
+        /* ===== OUTCOMES ===== */
+        .outcomes-lead {
+            font-size: 15px;
+            color: var(--text-mid);
+            line-height: 2;
+            margin-bottom: 32px;
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .outcome-card {
+            padding: 20px 18px;
+            border: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .outcome-tag {
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .outcome-card p {
+            font-size: 14px;
+            color: var(--navy);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .outcome-card small {
+            display: block;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .outcomes-note {
+            margin-top: 28px;
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.9;
+            padding-left: 14px;
+            border-left: 2px solid var(--border);
+        }
+
+        /* ===== STEPS ===== */
+        .steps-lead {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 2;
+        }
+
+        .step-row {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 24px;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+
+        .step-row:first-child { border-top: 1px solid var(--border); }
+
+        .step-num {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            padding-top: 3px;
+        }
+
+        .step-num span {
+            display: block;
+            font-size: 26px;
+            font-weight: 300;
+            letter-spacing: 0;
+            line-height: 1;
+            margin-top: 3px;
+        }
+
+        .step-row h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .step-row p {
+            font-size: 14px;
+            color: var(--text-mid);
+            line-height: 2;
+        }
+
+        .steps-close {
             margin-top: 48px;
-            padding: 28px 32px;
-            border: 1px solid var(--gold-light);
+            padding: 28px;
             background: var(--gold-pale);
+            border-left: 3px solid var(--gold);
+        }
+
+        .steps-close p {
             font-family: 'Noto Serif JP', serif;
             font-size: 15px;
             color: var(--navy);
             line-height: 2;
         }
 
-        /* ===== STEPS ===== */
-        .steps-intro {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 48px;
-            line-height: 2;
-        }
-
-        .step-item {
-            display: grid;
-            grid-template-columns: 72px 1fr;
-            gap: 28px;
-            padding: 40px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            align-items: start;
-        }
-
-        .step-item:first-child {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .step-number {
-            font-family: 'Noto Serif JP', serif;
-            font-size: 11px;
-            letter-spacing: 0.18em;
-            color: var(--gold);
-            padding-top: 4px;
-        }
-
-        .step-number span {
-            display: block;
-            font-size: 28px;
-            font-weight: 300;
-            letter-spacing: 0;
-            line-height: 1;
-            margin-top: 4px;
-        }
-
-        .step-content h3 {
-            font-family: 'Noto Serif JP', serif;
-            font-size: 17px;
-            font-weight: 500;
-            color: var(--white);
-            margin-bottom: 12px;
-        }
-
-        .step-content p {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.68);
-            line-height: 2;
-        }
-
-        .steps-close {
-            margin-top: 56px;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            text-align: center;
-        }
-
-        .steps-close p {
-            font-family: 'Noto Serif JP', serif;
-            font-size: 16px;
-            color: rgba(255, 255, 255, 0.82);
-            line-height: 2.1;
-        }
-
-        .steps-close strong {
-            color: var(--gold-light);
-            font-weight: 500;
-        }
+        .steps-close strong { font-weight: 500; }
 
         /* ===== FAQ ===== */
-        details {
-            border-bottom: 1px solid #e8e8e8;
-        }
-
-        details:first-of-type {
-            border-top: 1px solid #e8e8e8;
-        }
+        details { border-bottom: 1px solid var(--border); }
+        details:first-of-type { border-top: 1px solid var(--border); }
 
         summary {
-            padding: 24px 44px 24px 0;
+            padding: 22px 40px 22px 0;
             font-size: 15px;
             font-weight: 500;
             color: var(--navy);
@@ -500,37 +467,69 @@
             line-height: 1.65;
         }
 
-        summary::-webkit-details-marker {
-            display: none;
-        }
+        summary::-webkit-details-marker { display: none; }
 
         summary::after {
             content: '+';
             position: absolute;
-            right: 0;
-            top: 50%;
+            right: 0; top: 50%;
             transform: translateY(-50%);
-            font-size: 22px;
+            font-size: 20px;
             color: var(--gold);
             font-weight: 300;
             line-height: 1;
         }
 
-        details[open] summary::after {
-            content: '−';
-        }
+        details[open] summary::after { content: '−'; }
 
-        .faq-answer {
-            padding: 0 44px 28px 0;
+        .faq-ans {
+            padding: 0 40px 24px 0;
             font-size: 14px;
             color: var(--text-mid);
             line-height: 2;
         }
 
+        /* ===== SNS ===== */
+        .sns-lead {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 2;
+            margin-bottom: 32px;
+        }
+
+        .sns-list { list-style: none; }
+
+        .sns-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            gap: 16px;
+            transition: opacity 0.2s;
+        }
+
+        .sns-row:first-child { border-top: 1px solid var(--border); }
+        .sns-row:hover { opacity: 0.65; }
+
+        .sns-left { display: flex; align-items: baseline; gap: 20px; }
+
+        .sns-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--navy);
+            min-width: 88px;
+        }
+
+        .sns-desc { font-size: 13px; color: var(--text-light); }
+        .sns-arrow { color: var(--gold); font-size: 14px; flex-shrink: 0; }
+
         /* ===== CTA SECTION ===== */
         .cta-section {
             background: var(--navy-dark);
-            padding: 104px 32px;
+            padding: 88px 32px;
             text-align: center;
             position: relative;
         }
@@ -538,152 +537,128 @@
         .cta-section::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
         }
 
-        .cta-section .section-label {
-            text-align: center;
-        }
+        .cta-section .label { text-align: center; }
 
         .cta-title {
             font-family: 'Noto Serif JP', serif;
-            font-size: clamp(24px, 4.5vw, 34px);
+            font-size: clamp(21px, 4vw, 30px);
             font-weight: 500;
             color: var(--white);
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             line-height: 1.65;
         }
 
         .cta-body {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.72);
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
             line-height: 2.2;
-            margin-bottom: 52px;
-            max-width: 460px;
+            margin-bottom: 40px;
+            max-width: 400px;
             margin-left: auto;
             margin-right: auto;
         }
 
-        .cta-body strong {
-            color: var(--gold-light);
-            font-weight: 500;
-        }
+        .cta-body strong { color: var(--gold-light); font-weight: 500; }
 
-        .cta-buttons {
+        .cta-btns {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            max-width: 340px;
+            gap: 12px;
+            max-width: 300px;
             margin: 0 auto;
         }
 
-        .btn-line {
+        .btn-cta-main {
             display: block;
             background: var(--gold);
             color: var(--navy-dark);
             text-align: center;
-            padding: 20px 32px;
-            font-size: 15px;
+            padding: 17px 28px;
+            font-size: 14px;
             font-weight: 500;
             text-decoration: none;
             letter-spacing: 0.06em;
             transition: opacity 0.2s;
         }
 
-        .btn-line:hover {
-            opacity: 0.88;
-        }
+        .btn-cta-main:hover { opacity: 0.88; }
 
-        .btn-form {
+        .btn-cta-sub {
             display: block;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255,255,255,0.6);
             text-align: center;
-            padding: 16px 32px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            font-size: 14px;
+            padding: 14px 28px;
+            border: 1px solid rgba(255,255,255,0.18);
+            font-size: 13px;
             text-decoration: none;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             transition: border-color 0.2s, color 0.2s;
         }
 
-        .btn-form:hover {
-            border-color: rgba(255, 255, 255, 0.5);
-            color: var(--white);
-        }
+        .btn-cta-sub:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
 
-        .cta-guarantee {
-            margin-top: 28px;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.35);
-            letter-spacing: 0.04em;
+        .cta-foot {
+            margin-top: 20px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.28);
         }
 
         /* ===== FOOTER ===== */
         footer {
             background: var(--navy-dark);
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            padding: 48px 32px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 40px 32px;
             text-align: center;
         }
 
         .footer-logo {
             font-family: 'Noto Serif JP', serif;
             color: var(--white);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 500;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             letter-spacing: 0.06em;
         }
 
-        .footer-logo span {
-            color: var(--gold);
-        }
+        .footer-logo span { color: var(--gold); }
 
         .footer-links {
             display: flex;
             justify-content: center;
-            gap: 28px;
-            margin-bottom: 24px;
+            gap: 24px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
         .footer-links a {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.38);
+            font-size: 11px;
+            color: rgba(255,255,255,0.32);
             text-decoration: none;
-            letter-spacing: 0.04em;
         }
 
-        .footer-links a:hover {
-            color: rgba(255, 255, 255, 0.65);
-        }
+        .footer-links a:hover { color: rgba(255,255,255,0.6); }
 
         .footer-copy {
             font-size: 11px;
-            color: rgba(255, 255, 255, 0.22);
-            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.18);
         }
 
-        /* ===== MOBILE STICKY CTA ===== */
-        .mobile-sticky {
-            display: none;
-        }
+        /* ===== MOBILE STICKY ===== */
+        .mobile-sticky { display: none; }
 
         @media (max-width: 640px) {
             .mobile-sticky {
                 display: block;
                 position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
+                bottom: 0; left: 0; right: 0;
                 background: var(--navy-dark);
-                border-top: 1px solid rgba(196, 162, 74, 0.3);
-                padding: 12px 20px 20px;
+                border-top: 1px solid rgba(196,162,74,0.3);
+                padding: 10px 20px 18px;
                 z-index: 200;
             }
 
@@ -692,83 +667,54 @@
                 background: var(--gold);
                 color: var(--navy-dark);
                 text-align: center;
-                padding: 16px;
-                font-size: 15px;
+                padding: 14px;
+                font-size: 14px;
                 font-weight: 500;
                 text-decoration: none;
                 letter-spacing: 0.05em;
             }
 
-            body {
-                padding-bottom: 80px;
-            }
+            body { padding-bottom: 76px; }
         }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 640px) {
-            .container {
-                padding: 0 20px;
-            }
-
-            .section {
-                padding: 72px 0;
-            }
-
-            .hero {
-                padding: 80px 20px 72px;
-            }
-
-            .hero-title {
-                font-size: 26px;
-            }
-
-            .reason-item {
-                grid-template-columns: 44px 1fr;
-                gap: 16px;
-            }
-
-            .step-item {
-                grid-template-columns: 60px 1fr;
-                gap: 16px;
-            }
-
-            .cta-section {
-                padding: 72px 20px;
-            }
-
-            .cta-buttons {
-                max-width: 100%;
-            }
-
-            header {
-                padding: 16px 20px;
-            }
-
-            footer {
-                padding: 40px 20px;
-            }
+            .container { padding: 0 20px; }
+            .section { padding: 64px 0; }
+            .hero { padding: 72px 20px 68px; }
+            .hero-title { font-size: 25px; }
+            .reason-row { grid-template-columns: 40px 1fr; gap: 14px; }
+            .step-row { grid-template-columns: 52px 1fr; gap: 14px; }
+            .outcomes-grid { grid-template-columns: 1fr; }
+            .cta-section { padding: 64px 20px; }
+            .cta-btns { max-width: 100%; }
+            .cta-body { text-align: left; }
+            .sns-left { flex-direction: column; gap: 2px; }
+            .sns-name { min-width: auto; }
+            header { padding: 14px 20px; }
+            footer { padding: 36px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- MOBILE STICKY CTA -->
+    <!-- MOBILE STICKY -->
     <div class="mobile-sticky">
-        <a href="https://lin.ee/RrpKsku">LINEで無料相談する（完全無料）</a>
+        <a href="https://lin.ee/RrpKsku">まずは話してみる（LINE・無料）</a>
     </div>
 
     <!-- HEADER -->
     <header>
         <div class="header-inner">
             <a href="#" class="logo">転職<span>王子</span></a>
-            <a href="https://lin.ee/RrpKsku" class="header-cta">無料相談する</a>
+            <a href="https://lin.ee/RrpKsku" class="header-cta">まずは話してみる</a>
         </div>
     </header>
 
     <!-- HERO -->
     <section class="hero">
         <div class="hero-inner">
-            <span class="hero-eyebrow">現役会社員によるキャリア相談サービス</span>
+            <span class="hero-eyebrow">現役会社員によるキャリア相談</span>
             <h1 class="hero-title">
                 転職は、逃げじゃない。<br>
                 でも、<em>甘くもなかった。</em>
@@ -778,34 +724,32 @@
                 <strong>それでも、あの時動いてよかったと思っている。</strong>
             </p>
             <div class="cta-group">
-                <a href="https://lin.ee/RrpKsku" class="btn-primary">LINEで無料相談する</a>
-                <a href="https://forms.gle/VkUnjnC21qUkzjR59" class="btn-secondary">フォームで申し込む</a>
+                <a href="https://lin.ee/RrpKsku" class="btn-main">まずは話してみる（LINE）</a>
+                <a href="https://forms.gle/VkUnjnC21qUkzjR59" class="btn-sub">フォームから相談する</a>
             </div>
-            <p class="cta-note">完全無料・オンライン対応・転職しない結論でも大丈夫です。</p>
+            <p class="cta-note">無料・オンライン・転職しない結論でも大丈夫です。</p>
         </div>
     </section>
 
     <!-- EMPATHY -->
     <section class="section">
         <div class="container">
-            <span class="section-label">あなたへ</span>
-            <h2 class="section-title">こんなこと、<br>考えたことありませんか。</h2>
+            <span class="label">あなたへ</span>
+            <h2 class="heading">こんなこと、<br>考えたことありませんか。</h2>
 
             <ul class="empathy-list">
                 <li>今の会社、そんなに悪くない。でも、このままでいいのかな、という感覚が消えない。</li>
                 <li>転職したいけど、失敗したら怖い。年収が下がったら。家族に迷惑をかけたら。</li>
                 <li>エージェントに登録してみたけど、なんか違う求人ばかり来て、結局放置している。</li>
                 <li>転職情報を調べるほど、「本当に自分に合っているのか」がわからなくなってくる。</li>
-                <li>キャリアアップしたい気持ちはある。でも何から始めればいいか、正直わからない。</li>
+                <li>動きたい気持ちはある。でも何から手をつければいいか、正直わからない。</li>
             </ul>
 
-            <div class="empathy-connector">
-                これ、全部かつての自分の悩みです。
-            </div>
+            <div class="empathy-box">これ、全部かつての自分の悩みです。</div>
 
             <p class="empathy-close">
-                だから、「転職すべきかどうか」より先に、<strong>「今、自分はどうしたいのか」</strong>から話しましょう。<br><br>
-                答えを出すのは、その後でいい。<br>
+                「転職すべきかどうか」より先に、<strong>「自分はどうしたいのか」</strong>から話しましょう。<br><br>
+                答えはその後でいい。<br>
                 ただ、「動こうかな」と思っているなら、そのタイミングを逃してほしくない。<br>
                 悩んでいる時間も無駄じゃないけど、<strong>一歩踏み出した先にしか見えない景色がある。</strong>
             </p>
@@ -813,61 +757,56 @@
     </section>
 
     <!-- STORY -->
-    <section class="section section--off-white">
+    <section class="section section--alt">
         <div class="container">
-            <span class="section-label">なぜ始めたのか</span>
-            <h2 class="section-title">転職王子を始めた理由。</h2>
+            <span class="label">なぜ始めたのか</span>
+            <h2 class="heading">転職王子を始めた理由。</h2>
 
-            <div class="story-body">
+            <div class="story-text">
                 <p>
-                    新卒で大企業に入った。<br>
+                    新卒で不動産会社の営業職に入った。<br>
                     安定していた。給料も悪くなかった。<br>
-                    でも、何かが違う気がしていた。正確には、<span class="highlight">「自分で選んでいる感じ」がなかった。</span>
+                    でも、何かが違う気がしていた。正確には、<span class="hl">「自分で選んでいる感じ」がなかった。</span>
                 </p>
-
                 <p>
-                    年収を下げて、ベンチャーに飛び込んだ。<br>
+                    年収を下げて、ベンチャーのEC会社に転職した。<br>
                     周りには「なんで？」と言われた。自分でも、怖かった。
                 </p>
-
                 <p>
                     そこからは泥臭かった。がむしゃらに働いた。<br>
                     うまくいかないことの方が多かった。でも、視野が広がった。<br>
-                    できることが増えて、少しずつ<span class="highlight">「自分でキャリアを動かせている」感覚が生まれてきた。</span>
+                    できることが増えて、少しずつ<span class="hl">「自分でキャリアを動かせている」感覚が生まれてきた。</span>
                 </p>
-
                 <p>
-                    その後、また大企業に転職した。年収は上がった。<br>
-                    でも一番変わったのは、<span class="highlight">人生の手触りが変わったこと</span>だった。<br>
+                    その後、大手IT企業に転職した。年収は上がった。<br>
+                    でも一番変わったのは、<span class="hl">人生の手触りが変わったこと</span>だった。<br>
                     「次も自分で選べる」という感覚を、初めて持てた気がした。
                 </p>
 
-                <div class="story-divider">— —</div>
+                <div class="story-hr">— —</div>
 
                 <p>
                     今も、迷うことはある。<br>
                     管理職のプレッシャー、副業の責任、家庭との両立。<br>
                     キャリアに答えが出た、なんて思っていない。今も走っている途中です。
                 </p>
+                <p><span class="hl">それでも、あの時動いてよかったと、はっきり思っている。</span></p>
 
-                <p>
-                    <span class="highlight">それでも、あの時動いてよかったと、はっきり思っている。</span>
-                </p>
-
-                <div class="story-quote">
+                <div class="story-box">
                     「同じように悩んでいる人に、綺麗事じゃない話ができる人間でいたい。」<br>
                     エージェントでも、コンサルでも、成功者でもなく。<br>
                     ただ、先に動いてきた会社員として、あなたの話を聞きたいと思っています。
                 </div>
 
-                <p class="story-close">転職するかどうかは、話してから決めればいい。</p>
+                <p class="story-end">転職するかどうかは、話してから決めればいい。</p>
             </div>
 
             <div class="story-profile">
                 <span class="story-profile-label">運営者プロフィール</span>
                 <p class="story-profile-text">
-                    現役会社員（管理職）／大企業・ベンチャー・大企業を経た2回の転職経験あり<br>
-                    副業での収入獲得経験あり／キャリア・収入・働き方を現在進行形で模索中
+                    不動産営業 → ベンチャーEC（年収を下げて転職）→ 大手IT企業（現在）<br>
+                    管理職 ／ 副業経験あり ／ 2回の転職経験<br>
+                    キャリア・収入・働き方を、今も現在進行形で模索中。
                 </p>
             </div>
         </div>
@@ -876,81 +815,120 @@
     <!-- REASONS -->
     <section class="section">
         <div class="container">
-            <span class="section-label">選ばれる理由</span>
-            <h2 class="section-title">大手エージェントとは、<br>ちょっと違います。</h2>
-            <p class="reasons-intro">転職王子は、転職エージェント会社ではありません。自分で転職してきた会社員が、個人でやっている相談サービスです。</p>
+            <span class="label">選ばれる理由</span>
+            <h2 class="heading">大手エージェントとは、<br>ちょっと違います。</h2>
+            <p class="reasons-lead">転職王子は会社ではありません。自分で転職してきた会社員が、個人でやっている相談の場です。</p>
 
             <div>
-                <div class="reason-item">
-                    <div class="reason-number">01</div>
-                    <div class="reason-content">
+                <div class="reason-row">
+                    <div class="reason-num">01</div>
+                    <div>
                         <h3>実体験から話せる</h3>
-                        <p>転職を勧める側の多くは、転職を経験していません。転職王子は、大企業・ベンチャー・また大企業と、実際に自分で動いてきた人間が話します。うまくいかなかったことも含めて、一緒に整理できます。</p>
+                        <p>転職を勧める側の多くは、転職を経験していません。転職王子は、不動産・EC・ITと実際に自分で動いてきた人間が話します。うまくいかなかったことも含めて、一緒に整理できます。</p>
                     </div>
                 </div>
-                <div class="reason-item">
-                    <div class="reason-number">02</div>
-                    <div class="reason-content">
+                <div class="reason-row">
+                    <div class="reason-num">02</div>
+                    <div>
                         <h3>「転職しない」も、ちゃんと言える</h3>
-                        <p>エージェントは転職してもらわないと成立しないビジネスです。転職王子は違います。話を聞いて「今は動かない方がいい」と思えば、正直にそう言います。正解を教えるんじゃなく、一緒に整理する場所です。</p>
+                        <p>エージェントは転職してもらわないと成立しないビジネスです。転職王子は違います。話を聞いて「今は動かない方がいい」と思えば、正直にそう言います。正解を押しつけず、一緒に整理する場所です。</p>
                     </div>
                 </div>
-                <div class="reason-item">
-                    <div class="reason-number">03</div>
-                    <div class="reason-content">
-                        <h3>キャリアの選択肢を一緒に広げられる</h3>
-                        <p>副業・スキルアップ・収入の作り方。どれも、自分で試行錯誤しながらやってきました。うまくいったこともあるし、遠回りしたこともある。「転職か、副業か、今の会社で積むか」という視点で、一緒にもがけます。</p>
+                <div class="reason-row">
+                    <div class="reason-num">03</div>
+                    <div>
+                        <h3>転職以外の選択肢も一緒に考えられる</h3>
+                        <p>副業・スキルアップ・収入の作り方。どれも、自分で試行錯誤しながらやってきました。「転職か、副業か、今の会社で積むか」という視点で、一緒にもがけます。</p>
                     </div>
                 </div>
-                <div class="reason-item">
-                    <div class="reason-number">04</div>
-                    <div class="reason-content">
+                <div class="reason-row">
+                    <div class="reason-num">04</div>
+                    <div>
                         <h3>今も現役で、迷っています</h3>
                         <p>管理職・副業・家庭。全部抱えながら、今もキャリアと向き合い続けています。答えが出た人間じゃないから、「わからない」を一緒に抱えられます。</p>
                     </div>
                 </div>
             </div>
 
-            <div class="reasons-close">
+            <div class="reasons-foot">
                 完璧なアドバイスはできません。<br>
-                でも、同じ場所で悩んできた人間として、正直に話せます。<br>
-                それだけが、転職王子の強みだと思っています。
+                でも、同じ場所で悩んできた人間として、正直に話せます。それだけが転職王子の強みです。
             </div>
         </div>
     </section>
 
-    <!-- STEPS -->
-    <section class="section section--navy">
+    <!-- OUTCOMES -->
+    <section class="section section--alt">
         <div class="container">
-            <span class="section-label">支援の流れ</span>
-            <h2 class="section-title section-title--white">こんな流れで、<br>一緒に考えます。</h2>
-            <p class="steps-intro">むずかしい手続きはありません。まず話すだけでいいです。</p>
+            <span class="label">相談後の変化</span>
+            <h2 class="heading">転職だけが、<br>答えじゃない。</h2>
+            <p class="outcomes-lead">
+                相談の結果、転職する人もいれば、しない人もいます。<br>
+                どの選択も、自分で納得して選んだなら、それが正解だと思っています。
+            </p>
+
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <span class="outcome-tag">CASE 01</span>
+                    <p>転職を決断した</p>
+                    <small>やりたいことが整理されて、動く決意ができた。</small>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-tag">CASE 02</span>
+                    <p>現職に残ることにした</p>
+                    <small>今の会社でやれることがまだあると気づいた。焦りが落ち着いた。</small>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-tag">CASE 03</span>
+                    <p>副業を始めた</p>
+                    <small>転職より先に、外で稼ぐ経験を積むことにした。</small>
+                </div>
+                <div class="outcome-card">
+                    <span class="outcome-tag">CASE 04</span>
+                    <p>スキルアップに集中した</p>
+                    <small>動くための準備期間だと決めて、今の環境で学ぶことにした。</small>
+                </div>
+            </div>
+
+            <p class="outcomes-note">
+                「転職させること」がゴールではありません。<br>
+                あなたが自分で納得して選択できる状態になることが、転職王子の目的です。
+            </p>
+        </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section">
+        <div class="container">
+            <span class="label">話してみる流れ</span>
+            <h2 class="heading">こんな流れで、<br>一緒に考えます。</h2>
+            <p class="steps-lead">むずかしい手続きはありません。まず話すだけでいいです。</p>
 
             <div>
-                <div class="step-item">
-                    <div class="step-number">STEP<span>01</span></div>
-                    <div class="step-content">
-                        <h3>まず、話してみる</h3>
-                        <p>LINEかフォームから申し込んでください。「転職するかどうか迷っている」でも、「何を話せばいいかわからない」でも大丈夫です。今の状況を、そのまま教えてもらえれば十分です。</p>
+                <div class="step-row">
+                    <div class="step-num">STEP<span>01</span></div>
+                    <div>
+                        <h3>まず、連絡してみる</h3>
+                        <p>LINEかフォームから気軽に連絡してください。「転職するかどうか迷っている」でも「何を話せばいいかわからない」でも大丈夫です。今の状況を、そのまま教えてもらえれば十分です。</p>
                     </div>
                 </div>
-                <div class="step-item">
-                    <div class="step-number">STEP<span>02</span></div>
-                    <div class="step-content">
-                        <h3>現状と、本音を整理する</h3>
+                <div class="step-row">
+                    <div class="step-num">STEP<span>02</span></div>
+                    <div>
+                        <h3>現状と本音を整理する</h3>
                         <p>オンラインで話しながら、今のキャリア・悩み・本当はどうしたいかを一緒に整理します。アドバイスより先に、まず「あなたが何を感じているか」を聞かせてください。ここに時間をかけます。</p>
                     </div>
                 </div>
-                <div class="step-item">
-                    <div class="step-number">STEP<span>03</span></div>
-                    <div class="step-content">
+                <div class="step-row">
+                    <div class="step-num">STEP<span>03</span></div>
+                    <div>
                         <h3>選択肢を一緒に広げる</h3>
-                        <p>転職・今の会社で積む・副業から始める。どれが正解かは、話してみないとわかりません。一緒に整理しながら、「次の一手」を考えます。</p>
+                        <p>転職・今の会社で積む・副業から始める。どれが正解かは話してみないとわかりません。一緒に整理しながら「次の一手」を考えます。</p>
                     </div>
                 </div>
-                <div class="step-item">
-                    <div class="step-number">STEP<span>04</span></div>
-                    <div class="step-content">
+                <div class="step-row">
+                    <div class="step-num">STEP<span>04</span></div>
+                    <div>
                         <h3>動くかどうかは、自分で決める</h3>
                         <p>相談したからといって、転職しなくていいです。背中を押すこともあるし、「今じゃないかも」と言うこともある。決めるのは、あなた自身です。</p>
                     </div>
@@ -968,42 +946,81 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section section--off-white">
+    <section class="section section--alt">
         <div class="container">
-            <span class="section-label">よくある質問</span>
-            <h2 class="section-title">FAQ</h2>
+            <span class="label">よくある質問</span>
+            <h2 class="heading">FAQ</h2>
 
             <details>
                 <summary>本当に無料ですか？</summary>
-                <p class="faq-answer">はい、完全無料です。転職が決まった場合も、費用は一切かかりません。</p>
+                <p class="faq-ans">はい、完全無料です。転職が決まった場合も、費用は一切かかりません。</p>
             </details>
             <details>
-                <summary>転職するか決めていなくても相談できますか？</summary>
-                <p class="faq-answer">むしろ、決まっていない人の方が多いです。「なんとなく今のままじゃ嫌だけど、どうすればいいかわからない」という段階が、一番相談しやすいタイミングだと思っています。</p>
+                <summary>まだ転職するか決まってないけど、話せますか？</summary>
+                <p class="faq-ans">むしろ決まっていない人の方が多いです。「なんとなく今のままじゃ嫌だけど、どうすればいいかわからない」という段階が、一番話しやすいタイミングだと思っています。</p>
             </details>
             <details>
-                <summary>転職しない結論になってもいいですか？</summary>
-                <p class="faq-answer">もちろんです。話を聞いて「今は動かない方がいい」と思えば、正直にそう伝えます。転職を勧めることがゴールではありません。</p>
+                <summary>転職しない、って結論になってもいいですか？</summary>
+                <p class="faq-ans">もちろんです。話を聞いて「今は動かない方がいい」と思えば、正直にそう伝えます。転職を勧めることがゴールではありません。</p>
             </details>
             <details>
                 <summary>どんな職種・業界が対象ですか？</summary>
-                <p class="faq-answer">営業・企画・EC・Webマーケ・ITなど、ビジネス職全般を想定しています。20代後半〜30代前半で、年収アップ・キャリアアップを考えている方が中心です。ただ、まずは話してみてください。</p>
+                <p class="faq-ans">営業・企画・EC・Webマーケ・ITなど、ビジネス職全般を想定しています。20代後半〜30代前半で、キャリアや収入について悩んでいる方が中心です。まずは話してみてください。</p>
             </details>
             <details>
                 <summary>相談はどこでできますか？</summary>
-                <p class="faq-answer">オンライン（ビデオ通話）で対応しています。場所を選ばず、仕事終わりや休日でも相談できます。</p>
+                <p class="faq-ans">オンライン（ビデオ通話）で対応しています。場所を選ばず、仕事終わりや休日でも相談できます。</p>
             </details>
             <details>
                 <summary>副業やキャリア全般の相談もできますか？</summary>
-                <p class="faq-answer">できます。転職だけでなく、副業・スキルアップ・収入の増やし方など、キャリア全体について話せます。自分自身も並行して実践してきた経験から話します。</p>
+                <p class="faq-ans">できます。転職だけでなく、副業・スキルアップ・収入の増やし方など、キャリア全体について話せます。自分自身も並行して実践してきた経験から話します。</p>
             </details>
+        </div>
+    </section>
+
+    <!-- SNS -->
+    <section class="section">
+        <div class="container">
+            <span class="label">もっと知りたい方へ</span>
+            <h2 class="heading">考え方や日々の気づきを、<br>SNSで発信しています。</h2>
+            <p class="sns-lead">LPだけでは伝えきれない、キャリア観や日常の葛藤をそのまま書いています。</p>
+
+            <ul class="sns-list">
+                <li>
+                    <a href="https://www.instagram.com/tenshoku_ouji/" class="sns-row">
+                        <div class="sns-left">
+                            <span class="sns-name">Instagram</span>
+                            <span class="sns-desc">人間味・日常・キャリアの葛藤・短い熱量</span>
+                        </div>
+                        <span class="sns-arrow">→</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://note.com/careerprince" class="sns-row">
+                        <div class="sns-left">
+                            <span class="sns-name">Note</span>
+                            <span class="sns-desc">深いキャリア観・人生観・選択の思想</span>
+                        </div>
+                        <span class="sns-arrow">→</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://x.com/career_prince" class="sns-row">
+                        <div class="sns-left">
+                            <span class="sns-name">X（旧Twitter）</span>
+                            <span class="sns-desc">日々の気づき・リアルタイムの思考</span>
+                        </div>
+                        <span class="sns-arrow">→</span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </section>
 
     <!-- CTA -->
     <section class="cta-section">
         <div class="container">
-            <span class="section-label">無料キャリア相談</span>
+            <span class="label">キャリア相談</span>
             <h2 class="cta-title">まず、話してみませんか。</h2>
             <p class="cta-body">
                 転職するかどうか、まだ決めなくていいです。<br>
@@ -1012,11 +1029,11 @@
                 でも、<strong>一歩踏み出した先にしか見えない景色がある。</strong><br>
                 話してみて、それから考えましょう。
             </p>
-            <div class="cta-buttons">
-                <a href="https://lin.ee/RrpKsku" class="btn-line">LINEで無料相談する</a>
-                <a href="https://forms.gle/VkUnjnC21qUkzjR59" class="btn-form">フォームで申し込む</a>
+            <div class="cta-btns">
+                <a href="https://lin.ee/RrpKsku" class="btn-cta-main">まずは話してみる（LINE）</a>
+                <a href="https://forms.gle/VkUnjnC21qUkzjR59" class="btn-cta-sub">フォームから相談する</a>
             </div>
-            <p class="cta-guarantee">完全無料・オンライン対応・転職しない結論でも大丈夫です。</p>
+            <p class="cta-foot">無料・オンライン・転職しない結論でも大丈夫です。</p>
         </div>
     </section>
 
